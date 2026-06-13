@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prijava — Dnevna Doza</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <nav class="dd-navbar" id="mainNav">
+    <div class="dd-nav-inner">
+      <a class="dd-brand-wrap" href="../pocetna/pocetna.html">
+        <img src="../logo.jpg" alt="Logo" class="dd-logo" />
+        <span class="dd-brand-text">Dnevna Doza</span>
+      </a>
+      <button class="dd-hamburger" id="hamburger" aria-label="Meni"><span></span><span></span><span></span></button>
+      <div class="dd-nav-links" id="navLinks">
+        <a class="dd-nav-link" href="../pocetna/pocetna.html" data-i18n="nav.home">Početna</a>
+        <a class="dd-nav-link" href="../clanci/clanci.html" data-i18n="nav.articles">Članci</a>
+        <a class="dd-nav-link" href="../o-nama/o-nama.html" data-i18n="nav.about">O nama</a>
+        <a class="dd-nav-link" href="../kontakt/kontakt.html" data-i18n="nav.contact">Kontakt</a>
+        <div class="dd-nav-auth" id="guestBtns">
+          <a class="dd-btn-outline dd-active-link" href="../login/login.html" data-i18n="nav.login">Prijava</a>
+          <a class="dd-btn-primary-sm" href="../registracija/registracija.html" data-i18n="nav.register">Registracija</a>
+        </div>
+        <div class="dd-user-chip" id="userChip" style="display:none;">
+          <div class="dd-avatar-wrap" id="avatarWrap">
+            <span class="dd-avatar" id="avatarInitial">A</span>
+            <span class="dd-username" id="userName">Ana</span>
+            <div class="dd-user-dropdown" id="userDropdown">
+              <button class="dd-logout-btn" onclick="logout()" data-i18n="nav.logout">Odjavi se</button>
+            </div>
+          </div>
+        </div>
+        <button class="dd-lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dd-auth-main">
+    <div class="dd-auth-panel">
+      <div class="dd-auth-panel-content">
+        <blockquote class="dd-quote" data-i18n="login.quote">"Novinarstvo je prva verzija istorije."</blockquote>
+        <cite data-i18n="login.quote.author">— Philip Graham</cite>
+      </div>
+    </div>
+
+    <div class="dd-auth-form-panel">
+      <div class="dd-auth-form-wrap">
+        <div class="dd-auth-header">
+          <h1 data-i18n="login.title">Dobrodošli nazad</h1>
+          <p data-i18n="login.subtitle">Prijavite se na vaš nalog</p>
+        </div>
+
+        <div class="dd-alert-success" id="successMsg" style="display:none;">
+          <span class="dd-alert-icon">✓</span>
+          <span data-i18n="login.success">Uspešno ste se prijavili! Preusmeravanje...</span>
+        </div>
+
+        <div class="dd-form-group">
+          <label for="username" data-i18n="login.username">Korisničko ime</label>
+          <input type="text" id="username" class="dd-input" placeholder="Vaše korisničko ime" data-i18n-placeholder="login.username.ph" autocomplete="username" />
+          <span class="dd-field-error" id="usernameError" data-i18n="login.error.username">Korisničko ime nije pronađeno.</span>
+        </div>
+
+        <div class="dd-form-group">
+          <label for="password" data-i18n="login.password">Lozinka</label>
+          <div class="dd-input-wrap">
+            <input type="password" id="password" class="dd-input" placeholder="Vaša lozinka" data-i18n-placeholder="login.password.ph" autocomplete="current-password" />
+            <button class="dd-toggle-pw" type="button" id="togglePw" aria-label="Prikaži lozinku">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="dd-field-error" id="passwordError" data-i18n="login.error.password">Lozinka nije ispravna.</span>
+        </div>
+
+        <span class="dd-field-error" id="generalError" data-i18n="login.error.general">Pogrešno korisničko ime ili lozinka.</span>
+
+        <button class="dd-submit-btn" id="loginBtn" type="button" onclick="handleLogin()">
+          <span data-i18n="login.btn">Prijavite se</span>
+        </button>
+
+        <div class="dd-auth-switch">
+          <span data-i18n="login.noAccount">Nemate nalog?</span>
+          <a href="../registracija/registracija.html" data-i18n="login.register">Registrujte se</a>
+        </div>
+
+        <div class="dd-demo-hint">
+          <p data-i18n="login.demo">Demo: <code>ana_j</code> / <code>123456</code> ili <code>marko_p</code> / <code>password</code></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

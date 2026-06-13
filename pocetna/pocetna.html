@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dnevna Doza</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pocetna.css" />
+  <script src="https://kit.fontawesome.com/70ce95dbb2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <nav class="dd-navbar" id="mainNav">
+    <div class="dd-nav-inner">
+      <a class="dd-brand-wrap" href="../pocetna/pocetna.html">
+        <img src="../logo.jpg" alt="Logo" class="dd-logo" />
+        <span class="dd-brand-text">Dnevna Doza</span>
+      </a>
+
+      <button class="dd-hamburger" id="hamburger" aria-label="Meni">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="dd-nav-links" id="navLinks">
+        <a class="dd-nav-link dd-active" href="../pocetna/pocetna.html" data-i18n="nav.home">Početna</a>
+        <a class="dd-nav-link" href="../clanci/clanci.html" data-i18n="nav.articles">Članci</a>
+        <a class="dd-nav-link" href="../o-nama/o-nama.html" data-i18n="nav.about">O nama</a>
+        <a class="dd-nav-link" href="../kontakt/kontakt.html" data-i18n="nav.contact">Kontakt</a>
+
+        <div class="dd-nav-auth" id="guestBtns">
+          <a class="dd-btn-outline" href="../login/login.html" data-i18n="nav.login">Prijava</a>
+          <a class="dd-btn-primary-sm" href="../registracija/registracija.html" data-i18n="nav.register">Registracija</a>
+        </div>
+
+        <div class="dd-user-chip" id="userChip" style="display:none;">
+          <div class="dd-avatar-wrap" id="avatarWrap">
+            <span class="dd-avatar" id="avatarInitial">A</span>
+            <span class="dd-username" id="userName">Ana</span>
+            <div class="dd-user-dropdown" id="userDropdown">
+              <button class="dd-logout-btn" onclick="logout()" data-i18n="nav.logout">Odjavi se</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="dd-lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="dd-hero">
+    <div class="dd-hero-bg"></div>
+    <div class="dd-hero-content">
+      <div class="dd-dateline" data-i18n="hero.dateline">Srbija · Politika · Kultura</div>
+      <h1 class="dd-hero-title" data-i18n="hero.title">Vaša dnevna doza<br/><em>istine</em></h1>
+      <p class="dd-hero-sub" data-i18n="hero.subtitle">Novinarstvo koje pokreće razgovore. Priče koje oblikuju sutrašnjicu.</p>
+      <div class="dd-hero-actions">
+        <a href="../clanci/clanci.html" class="dd-btn-hero" data-i18n="hero.cta">Istraži članke</a>
+        
+        <a href="../registracija/registracija.html" class="dd-btn-hero-ghost" id="heroRegisterBtn" data-i18n="hero.register">Besplatna registracija</a>
+      </div>
+    </div>
+    <div class="dd-hero-scroll"><span></span></div>
+  </section>
+
+  <div class="dd-ticker">
+    <div class="dd-ticker-label" data-i18n="ticker.label">NAJNOVIJE</div>
+    <div class="dd-ticker-viewport">
+      <div class="dd-ticker-track">
+        <span data-i18n="ticker.1">Parlamentarna sednica sutra u 10h &nbsp;·&nbsp; </span>
+        <span data-i18n="ticker.2">Novi rekord na berzi &nbsp;·&nbsp; </span>
+        <span data-i18n="ticker.3">Festival knjige otvara vrata &nbsp;·&nbsp; </span>
+        <span data-i18n="ticker.4">Temperatura u porastu ove sedmice &nbsp;·&nbsp; </span>
+        <span data-i18n="ticker.1">Parlamentarna sednica sutra u 10h &nbsp;·&nbsp; </span>
+        <span data-i18n="ticker.2">Novi rekord na berzi &nbsp;·&nbsp; </span>
+      </div>
+    </div>
+  </div>
+
+  <section class="dd-featured">
+    <div class="container">
+      <div class="dd-section-header">
+        <h2 data-i18n="featured.title">Izdvojeno</h2>
+        <div class="dd-rule"></div>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-7">
+          <article class="dd-card dd-card-hero" onclick="goToArticles(event)">
+            <div class="dd-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80" alt="Novinarstvo" />
+              <span class="dd-card-tag" data-i18n="tag.politics">Politika</span>
+            </div>
+            <div class="dd-card-body">
+              <h3 data-i18n="feat.1.title">Budućnost medija u digitalnom dobu</h3>
+              <p data-i18n="feat.1.desc">Kako tehnologija menja način na koji konzumiramo vesti i šta to znači za demokratiju i javni diskurs u 21. veku.</p>
+              <div class="dd-card-meta">
+                <span data-i18n="feat.1.author">Ana Marković</span>
+                <span>·</span><span>15. jun 2025</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        
+        <div class="col-lg-5 d-flex flex-column gap-3">
+          <article class="dd-card dd-card-side" onclick="goToArticles(event)">
+            <div class="dd-card-img-sm"><img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400&q=80" alt="Ekonomija" /></div>
+            <div class="dd-card-body">
+              <span class="dd-card-tag-inline" data-i18n="tag.economy">Ekonomija</span>
+              <h4 data-i18n="feat.2.title">Srbija i EU: Novi pregovori</h4>
+              <p data-i18n="feat.2.desc">Analiza poslednjih razgovora o evropskim integracijama.</p>
+              <div class="dd-card-meta"><span>12. jun 2025</span></div>
+            </div>
+          </article>
+          <article class="dd-card dd-card-side" onclick="goToArticles(event)">
+            <div class="dd-card-img-sm"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=400&q=80" alt="Kultura" /></div>
+            <div class="dd-card-body">
+              <span class="dd-card-tag-inline" data-i18n="tag.culture">Kultura</span>
+              <h4 data-i18n="feat.3.title">Beogradsko pozorište slavi 100 godina</h4>
+              <p data-i18n="feat.3.desc">Retrospektiva veka umetnosti i kulturnog nasleđa.</p>
+              <div class="dd-card-meta"><span>10. jun 2025</span></div>
+            </div>
+          </article>
+          <article class="dd-card dd-card-side" onclick="goToArticles(event)">
+            <div class="dd-card-img-sm"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80" alt="Tehnologija" /></div>
+            <div class="dd-card-body">
+              <span class="dd-card-tag-inline" data-i18n="tag.tech">Tehnologija</span>
+              <h4 data-i18n="feat.4.title">Veštačka inteligencija u obrazovanju</h4>
+              <p data-i18n="feat.4.desc">Da li je AI promena ili pretnja školskom sistemu?</p>
+              <div class="dd-card-meta"><span>8. jun 2025</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="dd-paywall" id="paywallBanner" style="display:none;">
+    <div class="container text-center">
+      <div class="dd-paywall-inner">
+        <div class="dd-paywall-icon"><i class="fa-regular fa-newspaper"></i></div>
+        <h3 data-i18n="paywall.title">Želite više priča?</h3>
+        <p data-i18n="paywall.desc">Pristupite svim člancima besplatno — potreban je samo nalog.</p>
+        <div class="d-flex gap-3 justify-content-center mt-3 flex-wrap">
+          <a href="../registracija/registracija.html" class="dd-btn-hero" data-i18n="paywall.register">Registruj se</a>
+          <a href="../login/login.html" class="dd-btn-outline" data-i18n="paywall.login">Prijavi se</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dd-categories">
+    <div class="container">
+      <div class="dd-section-header mb-4">
+        <h2 data-i18n="cats.title">Rubrike</h2>
+        <div class="dd-rule"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><a href="../clanci/clanci.html" class="dd-cat-card"><span><i class="fa-solid fa-landmark"></i></span><span data-i18n="tag.politics">Politika</span></a></div>
+        <div class="col-6 col-md-3"><a href="../clanci/clanci.html" class="dd-cat-card"><span><i class="fa-solid fa-chart-line"></i></span><span data-i18n="tag.economy">Ekonomija</span></a></div>
+        <div class="col-6 col-md-3"><a href="../clanci/clanci.html" class="dd-cat-card"><span><i class="fa-solid fa-masks-theater"></i></span><span data-i18n="tag.culture">Kultura</span></a></div>
+        <div class="col-6 col-md-3"><a href="../clanci/clanci.html" class="dd-cat-card"><span><i class="fa-solid fa-laptop"></i></span><span data-i18n="tag.tech">Tehnologija</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="dd-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="dd-footer-brand">Dnevna Doza</div>
+          <p class="dd-footer-tagline" data-i18n="footer.tagline">Novinarstvo koje pokreće.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 data-i18n="footer.links">Linkovi</h6>
+          <ul class="dd-footer-links">
+            <li><a href="../pocetna/pocetna.html" data-i18n="nav.home">Početna</a></li>
+            <li><a href="../clanci/clanci.html" data-i18n="nav.articles">Članci</a></li>
+            <li><a href="../o-nama/o-nama.html" data-i18n="nav.about">O nama</a></li>
+            <li><a href="../kontakt/kontakt.html" data-i18n="nav.contact">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 data-i18n="footer.account">Nalog</h6>
+          <ul class="dd-footer-links">
+            <li><a href="../login/login.html" data-i18n="nav.login">Prijava</a></li>
+            <li><a href="../registracija/registracija.html" data-i18n="nav.register">Registracija</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dd-footer-bottom">
+        <span>© 2025 Dnevna Doza.</span>
+        <span data-i18n="footer.rights">Sva prava zadržana.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="pocetna.js"></script>
+</body>
+</html>

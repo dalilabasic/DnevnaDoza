@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Članci — Dnevna Doza</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="clanci.css" />
+</head>
+<body>
+
+  <nav class="dd-navbar" id="mainNav">
+    <div class="dd-nav-inner">
+      <a class="dd-brand-wrap" href="../pocetna/pocetna.html">
+        <img src="../logo.jpg" alt="Logo" class="dd-logo" />
+        <span class="dd-brand-text">Dnevna Doza</span>
+      </a>
+      <button class="dd-hamburger" id="hamburger" aria-label="Meni"><span></span><span></span><span></span></button>
+      <div class="dd-nav-links" id="navLinks">
+        <a class="dd-nav-link" href="../pocetna/pocetna.html" data-i18n="nav.home">Početna</a>
+        <a class="dd-nav-link dd-active" href="../clanci/clanci.html" data-i18n="nav.articles">Članci</a>
+        <a class="dd-nav-link" href="../o-nama/o-nama.html" data-i18n="nav.about">O nama</a>
+        <a class="dd-nav-link" href="../kontakt/kontakt.html" data-i18n="nav.contact">Kontakt</a>
+        <div class="dd-nav-auth" id="guestBtns">
+          <a class="dd-btn-outline" href="../login/login.html" data-i18n="nav.login">Prijava</a>
+          <a class="dd-btn-primary-sm" href="../registracija/registracija.html" data-i18n="nav.register">Registracija</a>
+        </div>
+        <div class="dd-user-chip" id="userChip" style="display:none;">
+          <div class="dd-avatar-wrap" id="avatarWrap">
+            <span class="dd-avatar" id="avatarInitial">A</span>
+            <span class="dd-username" id="userName">Ana</span>
+            <div class="dd-user-dropdown" id="userDropdown">
+              <button class="dd-logout-btn" onclick="logout()" data-i18n="nav.logout">Odjavi se</button>
+            </div>
+          </div>
+        </div>
+        <button class="dd-lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="dd-page-header">
+    <div class="container">
+      <p class="dd-breadcrumb"><a href="../pocetna/pocetna.html" data-i18n="nav.home">Početna</a> / <span data-i18n="nav.articles">Članci</span></p>
+      <h1 data-i18n="articles.title">Svi članci</h1>
+      <p data-i18n="articles.subtitle">Pročitajte naše najnovije novinarske priče</p>
+    </div>
+  </header>
+
+  <main class="dd-articles-main">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div id="loadingState" class="dd-loading">
+            <div class="dd-spinner"></div>
+            <p data-i18n="articles.loading">Učitavanje članaka...</p>
+          </div>
+          <div id="errorState" class="dd-error-state" style="display:none;">
+            <p data-i18n="articles.error">Greška pri učitavanju. Pokušajte ponovo.</p>
+          </div>
+          <div id="articlesList"></div>
+        </div>
+        <div class="col-lg-4">
+          <aside class="dd-sidebar">
+            <div class="dd-sidebar-section">
+              <h3 data-i18n="sidebar.popular">Popularno</h3>
+              <ol class="dd-sidebar-list">
+                <li><a href="#" data-i18n="side.1">HTML osnove za početnike</a></li>
+                <li><a href="#" data-i18n="side.2">Kako izgraditi moderan web sajt</a></li>
+                <li><a href="#" data-i18n="side.3">JavaScript u praksi</a></li>
+                <li><a href="#" data-i18n="side.4">CSS Grid vs Flexbox</a></li>
+              </ol>
+            </div>
+            <div class="dd-sidebar-section dd-sidebar-newsletter">
+              <h3 data-i18n="sidebar.newsletter">Newsletter</h3>
+              <p data-i18n="sidebar.newsletter.desc">Primajte najnovije vesti direktno u vaš inbox.</p>
+              <input id="newsletterEmail" class="dd-sidebar-input" type="email" data-i18n-placeholder="sidebar.email.ph" placeholder="Vaša email adresa" />
+              <div id="newsletterMsg" class="dd-newsletter-msg"></div>
+              <button id="newsletterBtn" class="dd-sidebar-btn" onclick="handleNewsletter()" data-i18n="sidebar.subscribe">Pretplatite se</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="dd-modal-overlay" id="articleModal">
+    <div class="dd-modal">
+      <button class="dd-modal-close" id="modalClose">✕</button>
+      <div class="dd-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="dd-footer">
+    <div class="container">
+      <div class="dd-footer-bottom">
+        <span class="dd-footer-brand">Dnevna Doza</span>
+        <span>© 2025 — <span data-i18n="footer.rights">Sva prava zadržana.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="clanci.js"></script>
+</body>
+</html>
